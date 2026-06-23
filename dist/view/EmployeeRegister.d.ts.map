@@ -1,0 +1,1 @@
+{"version":3,"file":"EmployeeRegister.d.ts","sourceRoot":"","sources":["../../src/view/EmployeeRegister.ts"],"names":[],"mappings":"AACA,OAAO,cAAc,MAAM,2BAA2B,CAAC;AAGvD,MAAM,CAAC,OAAO,OAAO,gBAAgB;IACnC,OAAO,CAAC,MAAM,CAAC;IACf,OAAO,CAAC,OAAO,CAAiB;gBAEpB,OAAO,EAAE,cAAc;IAK5B,WAAW,IAAI,IAAI;CAwB3B"}

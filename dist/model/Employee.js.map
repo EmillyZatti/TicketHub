@@ -1,0 +1,1 @@
+{"version":3,"file":"Employee.js","sourceRoot":"","sources":["../../src/model/Employee.ts"],"names":[],"mappings":";;;;;AAAA,sDAA8B;AAE9B,MAAqB,QAAS,SAAQ,gBAAM;IAC1C,YAAY,IAAY,EAAE,GAAW,EAAE,GAAW;QAChD,KAAK,CAAC,IAAI,EAAE,GAAG,EAAE,GAAG,CAAC,CAAC;IACxB,CAAC;CACF;AAJD,2BAIC"}

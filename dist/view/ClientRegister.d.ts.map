@@ -1,0 +1,1 @@
+{"version":3,"file":"ClientRegister.d.ts","sourceRoot":"","sources":["../../src/view/ClientRegister.ts"],"names":[],"mappings":"AACA,OAAO,cAAc,MAAM,2BAA2B,CAAC;AAGvD,MAAM,CAAC,OAAO,OAAO,cAAc;IACjC,OAAO,CAAC,MAAM,CAAC;IACf,OAAO,CAAC,OAAO,CAAiB;gBAEpB,OAAO,EAAE,cAAc;IAK5B,SAAS,IAAI,IAAI;CA0BzB"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"TransportRegister.d.ts","sourceRoot":"","sources":["../../src/view/TransportRegister.ts"],"names":[],"mappings":"AACA,OAAO,cAAc,MAAM,2BAA2B,CAAC;AAGvD,MAAM,CAAC,OAAO,OAAO,iBAAiB;IACpC,OAAO,CAAC,MAAM,CAAgB;IAC9B,OAAO,CAAC,OAAO,CAAiB;gBAEpB,OAAO,EAAE,cAAc;IAI5B,YAAY,IAAI,IAAI;CAwC5B"}

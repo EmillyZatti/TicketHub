@@ -1,0 +1,1 @@
+{"version":3,"file":"SalePriceCalculator.d.ts","sourceRoot":"","sources":["../../src/service/SalePriceCalculator.ts"],"names":[],"mappings":"AACA,OAAO,MAAM,MAAM,iBAAiB,CAAC;AAErC,MAAM,CAAC,OAAO,OAAO,mBAAmB;IACtC,OAAO,CAAC,KAAK,CAAa;IACnB,SAAS,CACd,MAAM,EAAE,MAAM,EACd,QAAQ,EAAE,MAAM,EAChB,SAAS,EAAE,MAAM,GAChB,MAAM;CAaV"}
