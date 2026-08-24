@@ -5,6 +5,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const MyError_1 = __importDefault(require("./MyError"));
 class PersonValidator {
+    validate(person) {
+        this.validateName(person.getName());
+        this.validateAge(person.getAge().toString());
+        this.validateCPF(person.getCpf());
+        return true;
+    }
     validateName(name) {
         if (!name || name.trim().length === 0) {
             throw new Error(`Nome invalido: nao pode ser vazio`);
@@ -20,19 +26,16 @@ class PersonValidator {
             throw new MyError_1.default(`CPF nao pode ser vazio`);
         }
         if (!onlyNumbersRegex.test(cpf)) {
-            throw new MyError_1.default(`CPF deve conter 11 numeros`);
+            throw new MyError_1.default(`CPF invalido!`);
         }
     }
     validateAge(age) {
         const onlyNumbersRegex = /^\d{1,3}$/;
-        if (!age) {
-            throw new MyError_1.default(`A idade nao pode ser vazia!`);
+        if (!onlyNumbersRegex.test(age)) {
+            throw new MyError_1.default("Idade Invalida!");
         }
-        if (onlyNumbersRegex.test(age)) {
-            throw new MyError_1.default(`Idade deve ser um numero!`);
-        }
-        if (parseInt(age) < 18) {
-            throw new Error(`Cliente deve ser maior de idade!`);
+        if (Number(age) < 18) {
+            throw new MyError_1.default(`Cliente deve ser maior de idade!`);
         }
     }
 }

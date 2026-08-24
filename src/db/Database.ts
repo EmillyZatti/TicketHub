@@ -4,6 +4,7 @@ import Employee from "../model/Employee";
 import Plane from "../model/Plane";
 import Ticket from "../model/Ticket";
 import { Transport } from "../model/Transport";
+import MyError from "../service/MyError";
 import Sale from "../service/Sale";
 
 export default class DataBase {
@@ -19,7 +20,7 @@ export default class DataBase {
   public getEmployee(value: number | string): Employee | Employee[] {
     if (typeof value === "number") {
       if (!this.employeeDB[value]) {
-        throw new Error("Funcionario Inexistente");
+        throw new MyError("Funcionario Inexistente");
       }
 
       return this.employeeDB[value];

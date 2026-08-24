@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const prompt_sync_1 = __importDefault(require("prompt-sync"));
+const PersonValidator_1 = __importDefault(require("../service/PersonValidator"));
 class EmployeeRegister {
     constructor(control) {
         this.control = control;
@@ -14,11 +15,11 @@ class EmployeeRegister {
         do {
             try {
                 let name = this.prompt("Digite o nome do colaborador:");
-                this.control.personValidator.validateName(name);
-                let cpf = this.prompt("DIgite o CPF do colaborador:");
-                this.control.personValidator.validateCPF(cpf);
+                let cpf = this.prompt("Digite o CPF do colaborador:");
                 let age = parseInt(this.prompt("Digite a idade do colaborador:"));
                 let employee = this.control.getNewEmployee(name, cpf, age);
+                let validator = new PersonValidator_1.default();
+                validator.validate(employee);
                 this.control.db.addNewEmployee(employee);
                 aux = this.prompt("Deseja cadastrar colaborador?: \nS = Sim \nN = Nao");
             }
@@ -28,7 +29,7 @@ class EmployeeRegister {
             }
             finally {
             }
-        } while (aux === "S");
+        } while (aux.toUpperCase() === "S");
     }
 }
 exports.default = EmployeeRegister;

@@ -41,7 +41,7 @@ export default class PersonValidator implements IValidator<Client> {
     }
 
     if (Number(age) < 18) {
-      throw new Error(`Cliente deve ser maior de idade!`);
+      throw new MyError(`Cliente deve ser maior de idade!`);
     }
   }
 }

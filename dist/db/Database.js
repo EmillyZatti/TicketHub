@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const Bus_1 = __importDefault(require("../model/Bus"));
 const Plane_1 = __importDefault(require("../model/Plane"));
+const MyError_1 = __importDefault(require("../service/MyError"));
 class DataBase {
     constructor() {
         this.transportDB = [];
@@ -12,6 +13,15 @@ class DataBase {
         this.employeeDB = [];
         this.saleDB = [];
         this.ticketDB = [];
+    }
+    getEmployee(value) {
+        if (typeof value === "number") {
+            if (!this.employeeDB[value]) {
+                throw new MyError_1.default("Funcionario Inexistente");
+            }
+            return this.employeeDB[value];
+        }
+        return this.employeeDB.filter((employee) => employee.getName().toLowerCase() === value.toLowerCase());
     }
     addNewClient(client) {
         this.clientDB.push(client);
@@ -27,12 +37,6 @@ class DataBase {
     }
     addNewEmployee(employee) {
         this.employeeDB.push(employee);
-    }
-    getEmployee(id) {
-        if (!this.employeeDB[id]) {
-            throw new Error(`Funcionario Inexistente`);
-        }
-        return this.employeeDB[id];
     }
     getAllEmployees() {
         return this.employeeDB;

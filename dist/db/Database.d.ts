@@ -11,11 +11,12 @@ export default class DataBase {
     private employeeDB;
     private saleDB;
     private ticketDB;
+    getEmployee(id: number): Employee;
+    getEmployee(name: string): Employee[];
     addNewClient(client: Client): void;
     getClient(id: number): Client;
     getAllClients(): Client[];
     addNewEmployee(employee: Employee): void;
-    getEmployee(id: number): Employee;
     getAllEmployees(): Employee[];
     addNewTransport(transport: Transport): number;
     getAllTransport(): Transport[];

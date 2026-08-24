@@ -5,6 +5,7 @@ export default class MainScreen {
     private employeeRegister;
     private transportRegister;
     private saleRegister;
+    private employeeList;
     private prompt;
     constructor(control: MainController);
     private mainMenu;

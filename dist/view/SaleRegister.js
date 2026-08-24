@@ -7,6 +7,7 @@ const prompt_sync_1 = __importDefault(require("prompt-sync"));
 const SaleStatus_1 = require("../enuns/SaleStatus");
 const Cities_1 = require("../enuns/Cities");
 const Sale_1 = __importDefault(require("../service/Sale"));
+const PdfGenerator_1 = __importDefault(require("../service/PdfGenerator"));
 class SaleRegister {
     constructor(control) {
         this.prompt = (0, prompt_sync_1.default)();
@@ -23,17 +24,19 @@ class SaleRegister {
         do {
             this.addTicketOnSale(client, sale);
             aux = this.prompt("Deseja enviar mais algum ticket? : \nS = Sim \nN = Nao");
-        } while (aux === "S");
+        } while (aux.toUpperCase() === "S");
         sale.setStatus(SaleStatus_1.SaleStatus.PENDENTE);
         this.payment(sale);
         sale.setStatus(SaleStatus_1.SaleStatus.REALIZADA);
+        const pdfGenerator = new PdfGenerator_1.default();
+        pdfGenerator.generateSalePdf(sale);
         this.control.db.addNewSale(sale);
-        console.log(Sale_1.default.toString());
+        console.log(sale.toString());
     }
     addClient() {
         var _a;
         let clients = this.control.db.getAllClients();
-        console.log("\n----------LISTA DE CLIENTES----------");
+        console.log("\n------------------\nLISTA DE CLIENTES\n------------------");
         for (let i = 0; i < clients.length; i++) {
             console.log(`ID: ${i} Nome: ${(_a = clients[i]) === null || _a === void 0 ? void 0 : _a.getName()}\n`);
         }
@@ -49,7 +52,7 @@ class SaleRegister {
     addEmployee() {
         var _a;
         let employees = this.control.db.getAllEmployees();
-        console.log("\n----------LISTA DE FUNCIONARIOS----------");
+        console.log("\n-----------------------\nLISTA DE FUNCIONARIOS\n-----------------------");
         for (let i = 0; i < employees.length; i++) {
             console.log(`ID: ${i} Nome: ${(_a = employees[i]) === null || _a === void 0 ? void 0 : _a.getName()}`);
         }
@@ -74,7 +77,7 @@ class SaleRegister {
         let originID;
         let destinationID;
         let transport;
-        console.log("Cidades");
+        console.log("\n----------------\nCidades\n----------------");
         for (let i = 0; i < cities.length; i++) {
             console.log(`ID ${i} Nome: ${cities[i]}`);
         }
@@ -89,7 +92,7 @@ class SaleRegister {
                 destination = cities[destinationID];
             }
         } while (originID === destinationID);
-        console.log("Transportes");
+        console.log("\n----------------\nTransportes\n----------------");
         for (let i = 0; i < transports.length; i++) {
             console.log(`ID: ${i} Nome: ${(_a = transports[i]) === null || _a === void 0 ? void 0 : _a.getModel()}`);
         }
@@ -99,8 +102,7 @@ class SaleRegister {
             console.log("Transporte invalido");
             return;
         }
-        transport.showSeats();
-        let seatNumber = parseInt(this.prompt("Escolha o assento:")) - 1;
+        let seatNumber;
         let reserved = false;
         do {
             transport.showSeats();

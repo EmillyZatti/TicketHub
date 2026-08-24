@@ -12,6 +12,7 @@ export default class Sale {
     private salePrice;
     constructor(calculator: SalePriceCalculator);
     addTicketOnSale(ticket: Ticket): void;
+    getTickets(): Ticket[];
     getClient(): Client;
     setClient(client: Client): void;
     getEmployee(): Employee;
@@ -19,6 +20,6 @@ export default class Sale {
     getStatus(): SaleStatus;
     setStatus(status: SaleStatus): void;
     getSalePrice(): number;
-    toString(): String;
+    toString(): string;
 }
 //# sourceMappingURL=Sale.d.ts.map
